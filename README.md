@@ -83,3 +83,5 @@ docker compose down
 ## Remarques
 
 Les QR de la planche sont des exemples scannables. Un index vert indique seulement que le contenu exact figure dans le registre de démonstration ; il ne garantit pas la sécurité d'un site externe. L'application enregistre le contenu scanné et l'index attribué dans PostgreSQL : évitez de scanner des données personnelles sensibles.
+
+Le scanner en direct demande l'autorisation d'utiliser la caméra. Les navigateurs autorisent normalement la caméra sur `localhost` ou sur une adresse HTTPS. Si vous ouvrez l'application sur un téléphone via une adresse HTTP du réseau local, utilisez HTTPS ou le bouton « Choisir une photo ».
