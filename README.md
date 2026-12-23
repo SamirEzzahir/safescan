@@ -2,11 +2,11 @@
 
 Application React avec API Node.js et base PostgreSQL.
 
-## Pr�requis
+## Prérequis
 
 - Git
-- Node.js 22 ou plus r�cent et npm pour le d�marrage normal
-- Docker Desktop pour le d�marrage avec conteneurs
+- Node.js 22 ou plus récent et npm pour le démarrage normal
+- Docker Desktop pour le démarrage avec conteneurs
 
 ## Cloner le projet
 
@@ -17,18 +17,18 @@ git clone https://github.com/SamirEzzahir/safescan.git
 cd safescan
 ```
 
-Pour r�cup�rer les derni�res modifications plus tard :
+Pour récupérer les dernières modifications plus tard :
 
 ```powershell
 cd C:\Users\Samir\Desktop\safescan
 git pull
 ```
 
-Si vous avez modifi� des fichiers localement, enregistrez ou mettez de c�t� vos changements avant `git pull`.
+Si vous avez modifié des fichiers localement, enregistrez ou mettez de côté vos changements avant `git pull`.
 
-## D�marrage normal : React et API sur Windows, PostgreSQL dans Docker
+## Démarrage normal : React et API sur Windows, PostgreSQL dans Docker
 
-Ouvrez Docker Desktop, puis ex�cutez dans le dossier du projet :
+Ouvrez Docker Desktop, puis exécutez dans le dossier du projet :
 
 ```powershell
 docker compose up -d postgres
@@ -36,7 +36,7 @@ Copy-Item .env.example .env
 npm ci
 ```
 
-Le conteneur PostgreSQL initialise automatiquement les tables et quatre QR de d�monstration lors de sa premi�re cr�ation. Il �coute sur le port **5433** de Windows. Si `.env` existe d�j�, ne refaites pas la copie ; v�rifiez que son URL utilise `localhost:5433`.
+Le conteneur PostgreSQL initialise automatiquement les tables et quatre QR de démonstration lors de sa première création. Il écoute sur le port **5433** de Windows. Si `.env` existe déjà, ne refaites pas la copie ; vérifiez que son URL utilise `localhost:5433`.
 
 Dans un premier terminal PowerShell :
 
@@ -44,23 +44,23 @@ Dans un premier terminal PowerShell :
 node --env-file=.env server/index.js
 ```
 
-Dans un deuxi�me terminal PowerShell :
+Dans un deuxième terminal PowerShell :
 
 ```powershell
 npm run dev
 ```
 
-Ouvrez l'adresse affich�e par Vite, g�n�ralement **http://localhost:5173**. L'API �coute sur **http://localhost:3001**.
+Ouvrez l'adresse affichée par Vite, généralement **http://localhost:5173**. L'API écoute sur **http://localhost:3001**.
 
-Pour arr�ter la base :
+Pour arrêter la base :
 
 ```powershell
 docker compose stop postgres
 ```
 
-Si vous avez d�j� PostgreSQL install� sur Windows, vous pouvez l'utiliser � la place du conteneur : cr�ez la base `safescan_maroc`, ex�cutez `server/schema.sql`, puis adaptez `DATABASE_URL` dans `.env`.
+Si vous avez déjà PostgreSQL installé sur Windows, vous pouvez l'utiliser à la place du conteneur : créez la base `safescan_maroc`, exécutez `server/schema.sql`, puis adaptez `DATABASE_URL` dans `.env`.
 
-## D�marrage enti�rement avec Docker
+## Démarrage entièrement avec Docker
 
 Ouvrez Docker Desktop, puis lancez :
 
@@ -68,7 +68,7 @@ Ouvrez Docker Desktop, puis lancez :
 docker compose up --build -d
 ```
 
-Ouvrez **http://localhost:3001**. Le conteneur `app` sert le site React compil� et l'API ; le conteneur `postgres` fournit la base. Aucun `npm install` ni fichier `.env` n'est n�cessaire pour ce mode.
+Ouvrez **http://localhost:3001**. Le conteneur `app` sert le site React compilé et l'API ; le conteneur `postgres` fournit la base. Aucun `npm install` ni fichier `.env` n'est nécessaire pour ce mode.
 
 Commandes utiles :
 
@@ -78,8 +78,8 @@ docker compose logs -f app
 docker compose down
 ```
 
-`docker compose down` arr�te les conteneurs et conserve les donn�es PostgreSQL. Pour d�marrer apr�s un arr�t : `docker compose up -d`.
+`docker compose down` arrête les conteneurs et conserve les données PostgreSQL. Pour démarrer après un arrêt : `docker compose up -d`.
 
 ## Remarques
 
-Les QR de la planche sont des exemples scannables. Un index vert indique seulement que le contenu exact figure dans le registre de d�monstration ; il ne garantit pas la s�curit� d'un site externe. L'application enregistre le contenu scann� et l'index attribu� dans PostgreSQL : �vitez de scanner des donn�es personnelles sensibles.
+Les QR de la planche sont des exemples scannables. Un index vert indique seulement que le contenu exact figure dans le registre de démonstration ; il ne garantit pas la sécurité d'un site externe. L'application enregistre le contenu scanné et l'index attribué dans PostgreSQL : évitez de scanner des données personnelles sensibles.
