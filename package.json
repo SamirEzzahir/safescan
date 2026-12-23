@@ -1,0 +1,24 @@
+{
+    "name":  "safescan-maroc",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite --configLoader runner",
+                    "dev:server":  "node server/index.js",
+                    "build":  "vite build --configLoader runner",
+                    "start":  "node server/index.js"
+                },
+    "dependencies":  {
+                         "express":  "^5.1.0",
+                         "html5-qrcode":  "^2.3.8",
+                         "pg":  "^8.16.3",
+                         "qrcode":  "^1.5.4",
+                         "react":  "^19.1.1",
+                         "react-dom":  "^19.1.1"
+                     },
+    "devDependencies":  {
+                            "@vitejs/plugin-react":  "^5.0.0",
+                            "vite":  "^7.1.0"
+                        }
+}

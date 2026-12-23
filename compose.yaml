@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: safescan-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: safescan_maroc
+    ports:
+      - "5433:5432"
+    volumes:
+      - safescan_pgdata:/var/lib/postgresql/data
+      - ./server/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d safescan_maroc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  safescan_pgdata:
+
